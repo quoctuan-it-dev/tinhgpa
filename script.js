@@ -1,8 +1,3 @@
-/* =========================================================
-   2. THANG ĐIỂM
-   Mỗi dòng: [điểm hệ 10 tối thiểu, điểm hệ 4, điểm chữ]
-   Sắp từ thấp đến cao. Muốn đổi thang điểm thì sửa ở đây.
-   ========================================================= */
 const LEVELS = [
   [4.0, 1.0, "D"],
   [5.0, 1.5, "D+"],
@@ -11,30 +6,22 @@ const LEVELS = [
   [7.0, 3.0, "B"],
   [8.0, 3.5, "B+"],
   [8.5, 4.0, "A"],
+  [9.0, 4.0, "A+"],
 ];
 
 const FIELD_LABELS = ["Tự học", "Giữa kỳ", "Cuối kỳ"];
 
-// Danh sách môn học đang hiển thị trên bảng
 let rows = [];
 
-
-/* =========================================================
-   3. HÀM HỖ TRỢ NHỎ
-   ========================================================= */
-
-// Lấy phần tử theo id
 function $(id) {
   return document.getElementById(id);
 }
 
-// Tránh lỗi khi tên môn có ký tự đặc biệt
 function escapeHtml(text) {
   const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
   return String(text).replace(/[&<>"]/g, (c) => map[c]);
 }
 
-// Hiển thị số theo kiểu Việt Nam (dấu phẩy), ví dụ 7,5
 function formatNumber(n, digits = 2) {
   return n.toLocaleString("vi-VN", {
     minimumFractionDigits: digits,
@@ -42,7 +29,6 @@ function formatNumber(n, digits = 2) {
   });
 }
 
-// Đổi chuỗi người dùng nhập thành số. Ô trống hoặc sai thì trả về null
 function toNumber(text) {
   if (text === "" || text == null) {
     return null;
@@ -51,7 +37,6 @@ function toNumber(text) {
   return isNaN(n) ? null : n;
 }
 
-// Điểm hệ 10 -> [điểm chữ, điểm hệ 4]
 function convertScore(score) {
   for (let i = LEVELS.length - 1; i >= 0; i--) {
     if (score >= LEVELS[i][0]) {
@@ -61,8 +46,6 @@ function convertScore(score) {
   return ["F", 0];
 }
 
-// Mốc xếp loại học lực: [tên, điểm tối thiểu hệ 4, điểm tối thiểu hệ 10]
-// Sắp từ cao đến thấp
 const RANKS = [
   ["Xuất sắc", 3.6, 9.0],
   ["Giỏi", 3.2, 8.0],
@@ -72,15 +55,12 @@ const RANKS = [
   ["Kém", 0, 0],
 ];
 
-// Vị trí xếp loại trong bảng RANKS. scale = 4 hoặc 10
-// Theo quy chế: làm tròn đến 2 chữ số thập phân rồi mới xếp loại
 function rankIndex(gpa, scale) {
   const column = scale === 4 ? 1 : 2;
   const rounded = Math.round(gpa * 100) / 100;
   return RANKS.findIndex((r) => rounded >= r[column]);
 }
 
-// Vẽ bảng xếp loại, tô nổi mức hiện tại của từng hệ (-1 là chưa có điểm)
 function showRankTable(now4, now10) {
   $("rankBody").innerHTML = RANKS.map((r, i) => {
     const range = (column) => {
@@ -103,7 +83,6 @@ function showRankTable(now4, now10) {
   }).join("");
 }
 
-// Tạo một dòng môn học mới
 function makeRow(hk, name, credits, total) {
   return {
     hk: hk,
@@ -117,10 +96,6 @@ function makeRow(hk, name, credits, total) {
   };
 }
 
-
-/* =========================================================
-   4. LƯU VÀ ĐỌC DỮ LIỆU (trong trình duyệt)
-   ========================================================= */
 function saveData() {
   const data = {
     rows: rows,
@@ -132,7 +107,6 @@ function saveData() {
   try {
     localStorage.setItem("gpa-v2", JSON.stringify(data));
   } catch (e) {
-    // Trình duyệt chặn lưu thì bỏ qua, trang vẫn dùng bình thường
   }
 }
 
@@ -157,18 +131,11 @@ function loadData() {
       return;
     }
   } catch (e) {
-    // Dữ liệu cũ bị lỗi thì bắt đầu lại với bảng trống
   }
 
   rows = [];
 }
 
-
-/* =========================================================
-   5. VẼ BẢNG NHẬP ĐIỂM
-   ========================================================= */
-
-// Ô nhập điểm (tự học, giữa kỳ, cuối kỳ, tổng kết)
 function scoreCell(row, i, field) {
   return `
     <td>
@@ -216,7 +183,6 @@ function buildRow(row, i) {
     </tr>`;
 }
 
-// Vẽ lại cả bảng (dùng khi thêm hoặc xóa môn)
 function buildTable() {
   if (rows.length === 0) {
     $("body").innerHTML =
@@ -227,12 +193,6 @@ function buildTable() {
   update();
 }
 
-
-/* =========================================================
-   6. TÍNH ĐIỂM TỪNG MÔN
-   ========================================================= */
-
-// Đọc tỉ lệ phần trăm tự học, giữa kỳ, cuối kỳ
 function readWeights() {
   return [
     Number($("w1").value) || 0,
@@ -241,7 +201,6 @@ function readWeights() {
   ];
 }
 
-// Tổng kết tự tính từ 3 cột điểm. Thiếu cột nào thì trả về null
 function calcAutoTotal(parts, weights, weightSum) {
   const complete = parts.every((p) => p != null);
 
@@ -257,7 +216,6 @@ function calcAutoTotal(parts, weights, weightSum) {
   return Math.round((sum / weightSum) * 10) / 10;
 }
 
-// Đi qua từng môn: ghi kết quả ra bảng, đồng thời cộng dồn để tính GPA
 function calcAllRows(weights, weightSum) {
   const result = {
     credits: 0,
@@ -277,23 +235,19 @@ function calcAllRows(weights, weightSum) {
     const typedTotal = toNumber(row.t);
     const autoTotal = calcAutoTotal(parts, weights, weightSum);
 
-    // Hiện điểm tự tính mờ mờ trong ô Tổng kết
     $("t" + i).placeholder = autoTotal != null ? formatNumber(autoTotal, 1) : "";
 
-    // Điểm nhập thẳng được ưu tiên hơn điểm tự tính
     const total = typedTotal != null ? typedTotal : autoTotal;
 
     tr.classList.remove("off", "pend");
     resultCell.classList.remove("need");
 
-    // Môn không tính GPA (ví dụ môn P)
     if (row.p) {
       tr.classList.add("off");
       resultCell.textContent = "Không tính GPA";
       return;
     }
 
-    // Môn đã có điểm
     if (total != null && total >= 0 && total <= 10) {
       const converted = convertScore(total);
       const letter = converted[0];
@@ -311,7 +265,6 @@ function calcAllRows(weights, weightSum) {
       return;
     }
 
-    // Môn chưa đủ điểm: đánh dấu là môn chưa học
     tr.classList.add("pend");
     resultCell.classList.add("need");
     resultCell.textContent = "Chưa đủ điểm";
@@ -334,10 +287,6 @@ function addToSemester(semesters, hk, credits, total, point4) {
   semesters[hk].sum4 += point4 * credits;
 }
 
-
-/* =========================================================
-   7. HIỂN THỊ GPA VÀ BẢNG HỌC KỲ
-   ========================================================= */
 function showCurrentGpa(result) {
   const gpa4 = result.credits ? result.sum4 / result.credits : 0;
   const gpa10 = result.credits ? result.sum10 / result.credits : 0;
@@ -346,17 +295,14 @@ function showCurrentGpa(result) {
   $("g10").textContent = formatNumber(gpa10);
   $("tc").textContent = result.credits;
 
-  // Xếp loại học lực cho cả hai hệ
   const now4 = result.credits ? rankIndex(gpa4, 4) : -1;
   const now10 = result.credits ? rankIndex(gpa10, 10) : -1;
   $("rk").textContent = now4 < 0 ? "–" : RANKS[now4][0];
   $("rk10").textContent = now10 < 0 ? "–" : RANKS[now10][0];
   showRankTable(now4, now10);
 
-  // Thanh tiến độ trên thang 0 đến 4
   $("barFill").style.width = Math.min(gpa4 / 4, 1) * 100 + "%";
 
-  // Vạch GPA mục tiêu và chênh lệch so với mục tiêu
   const target = parseFloat($("tg").value);
   const hasTarget = !isNaN(target) && target > 0 && target <= 4;
   const mark = $("barMark");
@@ -400,20 +346,12 @@ function showSemesters(semesters) {
     .join("");
 }
 
-
-/* =========================================================
-   8. KẾ HOẠCH ĐẠT GPA MỤC TIÊU
-   ========================================================= */
-
-// Chọn mức điểm cần đạt cho các môn còn lại.
-// Kết quả: mọi môn đạt ít nhất mức "low", và có "highCredits" tín chỉ đạt mức "high".
 function choosePlan(neededPoints, remaining, neededAvg) {
   let low = LEVELS[0];
   let high = LEVELS[0];
   let highCredits = 0;
 
   if (neededAvg > LEVELS[0][1]) {
-    // Tìm hai mức điểm liền kề mà điểm trung bình cần nằm giữa
     for (let j = 0; j < LEVELS.length - 1; j++) {
       if (neededAvg <= LEVELS[j + 1][1] + 1e-9) {
         low = LEVELS[j];
@@ -430,7 +368,6 @@ function choosePlan(neededPoints, remaining, neededAvg) {
   return { low: low, high: high, highCredits: highCredits };
 }
 
-// Điểm cần ở các cột còn thiếu của một môn, ví dụ "Cuối kỳ cần từ 7,4"
 function describeMissingParts(course, minScore, weights, weightSum) {
   const missing = [0, 1, 2].filter((j) => course.parts[j] == null);
   const everythingMissing = missing.length === 3;
@@ -455,7 +392,6 @@ function describeMissingParts(course, minScore, weights, weightSum) {
     return "";
   }
 
-  // Trừ 0,05 vì tổng kết được làm tròn 1 chữ số
   const x = ((minScore - 0.05) * weightSum - knownSum) / missingWeight;
 
   if (x > 10) {
@@ -473,13 +409,11 @@ function describeMissingParts(course, minScore, weights, weightSum) {
   return ". Phần còn lại cần trung bình từ " + rounded;
 }
 
-// Gán mức điểm cần đạt cho từng môn chưa học và ghi ra bảng
 function fillPendingRows(result, plan, remaining, weights, weightSum) {
   const share = plan.highCredits / remaining;
   const pendingHighCredits = Math.ceil(share * result.pendingCredits - 1e-9);
   let assigned = 0;
 
-  // Môn nhiều tín chỉ được ưu tiên xếp mức cao hơn
   const sorted = result.pending.slice().sort((a, b) => b.credits - a.credits);
 
   sorted.forEach((course) => {
@@ -517,7 +451,6 @@ function planGoal(weights, weightSum, result) {
   const currentGpa = result.sum4 / result.credits;
   const remaining = Math.max(totalCredits - result.credits, result.pendingCredits);
 
-  // Đã đủ tín chỉ, không còn môn nào để tính
   if (remaining <= 0) {
     const reached = currentGpa >= target ? "đã đạt" : "chưa đạt";
     showGoalMessage(
@@ -526,7 +459,6 @@ function planGoal(weights, weightSum, result) {
     return;
   }
 
-  // Tổng điểm hệ 4 còn thiếu và điểm trung bình cần cho phần còn lại
   const neededPoints = target * (result.credits + remaining) - result.sum4;
   const neededAvg = neededPoints / remaining;
 
@@ -534,7 +466,6 @@ function planGoal(weights, weightSum, result) {
     `<p class="out">Còn <strong>${remaining}</strong> tín chỉ (${result.pendingCredits} tín chỉ đã có trong bảng). ` +
     `Các môn còn lại cần trung bình <strong>${formatNumber(Math.max(neededAvg, 0))}</strong> (hệ 4).</p>`;
 
-  // Mục tiêu quá cao, không thể đạt
   if (neededAvg > 4 + 1e-9) {
     result.pending.forEach((course) => {
       $("cv" + course.index).textContent = "Không đủ để đạt mục tiêu";
@@ -549,7 +480,6 @@ function planGoal(weights, weightSum, result) {
   const plan = choosePlan(neededPoints, remaining, neededAvg);
   fillPendingRows(result, plan, remaining, weights, weightSum);
 
-  // Câu tóm tắt kế hoạch
   let summary;
   if (plan.high === plan.low) {
     summary = `Mọi môn còn lại đạt từ <strong>${formatNumber(plan.low[0], 1)} (${plan.low[2]})</strong> là đủ.`;
@@ -568,10 +498,6 @@ function planGoal(weights, weightSum, result) {
   showGoalMessage(intro + `<p class="out">${summary}</p>`);
 }
 
-
-/* =========================================================
-   9. CẬP NHẬT TOÀN TRANG
-   ========================================================= */
 function update() {
   const weights = readWeights();
   const weightSum = weights[0] + weights[1] + weights[2];
@@ -586,21 +512,15 @@ function update() {
   planGoal(weights, weightSum, result);
 }
 
-
-/* =========================================================
-   10. SỰ KIỆN: GÕ ĐIỂM, BẤM NÚT
-   ========================================================= */
 document.addEventListener("input", (e) => {
   const el = e.target;
 
-  // Ô mục tiêu, tổng tín chỉ và tỉ lệ điểm
   if (["tg", "tt", "w1", "w2", "w3"].includes(el.id)) {
     update();
     saveData();
     return;
   }
 
-  // Ô trong bảng môn học
   if (el.dataset.i == null) {
     return;
   }
@@ -615,14 +535,12 @@ document.addEventListener("input", (e) => {
 document.addEventListener("click", (e) => {
   const el = e.target;
 
-  // Nút Xóa của từng môn
   if (el.dataset.del != null) {
     rows.splice(Number(el.dataset.del), 1);
     buildTable();
     saveData();
   }
 
-  // Nút Thêm môn
   if (el.id === "add") {
     const lastSemester = rows.length ? rows[rows.length - 1].hk : 1;
     rows.push(makeRow(lastSemester, "", 3, null));
@@ -635,7 +553,6 @@ document.addEventListener("click", (e) => {
     }
   }
 
-  // Nút Xóa hết
   if (el.id === "clear") {
     rows = [];
     buildTable();
@@ -643,9 +560,5 @@ document.addEventListener("click", (e) => {
   }
 });
 
-
-/* =========================================================
-   11. CHẠY KHI MỞ TRANG
-   ========================================================= */
 loadData();
 buildTable();
