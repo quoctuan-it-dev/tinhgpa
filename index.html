@@ -14,23 +14,14 @@
 
 <body>
 
-  <!-- ===== Phần đầu trang ===== -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="logo" aria-hidden="true">G</div>
-      <div>
-        <h1>Tính GPA và điểm cần đạt</h1>
-        <p class="sub">
-          Nhập điểm từng môn để biết GPA của bạn, rồi đặt mục tiêu để xem các môn chưa học cần đạt bao nhiêu.
-        </p>
+  <!-- ===== Thanh trên cùng: luôn hiện khi cuộn trang ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">G</div>
+        <h1>Tính GPA</h1>
       </div>
     </div>
-
-    <ol class="steps">
-      <li><b>1</b> Nhập điểm từng môn</li>
-      <li><b>2</b> Xem GPA từng học kỳ</li>
-      <li><b>3</b> Đặt GPA mục tiêu</li>
-    </ol>
   </header>
 
   <main>
@@ -39,15 +30,30 @@
       <!-- ===== Cột bên phải: kết quả và mục tiêu ===== -->
       <div class="side">
 
+        <!-- Khung GPA: màu vàng, luôn dính phía trên khi cuộn trang -->
         <section class="box score" aria-live="polite">
           <div class="score-head">
             <h2>GPA các môn đã có điểm</h2>
-            <span class="rank" id="rk">–</span>
           </div>
 
-          <div class="big">
-            <span class="gpa4" id="g4">0,00</span>
-            <span class="of">/ 4,00</span>
+          <div class="scores">
+            <div class="score-box">
+              <span class="score-label">Hệ 4</span>
+              <div class="score-line">
+                <span class="gpa4" id="g4">0,00</span>
+                <span class="of">/ 4,00</span>
+              </div>
+              <span class="rank" id="rk">–</span>
+            </div>
+
+            <div class="score-box score-10">
+              <span class="score-label">Hệ 10</span>
+              <div class="score-line">
+                <span class="gpa10" id="g10">0,00</span>
+                <span class="of">/ 10</span>
+              </div>
+              <span class="rank" id="rk10">–</span>
+            </div>
           </div>
 
           <!-- Thanh tiến độ trên thang 0 đến 4, vạch trắng là GPA mục tiêu -->
@@ -59,20 +65,16 @@
             <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
           </div>
 
-          <div class="stats">
+          <dl class="stats">
             <div>
-              <span class="muted">Hệ 10</span>
-              <b id="g10">0,00</b>
+              <dt>Tín chỉ đã tính</dt>
+              <dd id="tc">0</dd>
             </div>
             <div>
-              <span class="muted">Tín chỉ đã tính</span>
-              <b id="tc">0</b>
+              <dt>Cách mục tiêu</dt>
+              <dd id="gap">–</dd>
             </div>
-            <div>
-              <span class="muted">Cách mục tiêu</span>
-              <b id="gap">–</b>
-            </div>
-          </div>
+          </dl>
         </section>
 
         <section class="box">
@@ -107,6 +109,21 @@
             </label>
           </div>
           <p class="muted warn" id="wsum"></p>
+        </section>
+
+        <section class="box">
+          <h2>Xếp loại học lực</h2>
+          <table class="sem levels">
+            <thead>
+              <tr>
+                <th>Xếp loại</th>
+                <th>Hệ 4</th>
+                <th>Hệ 10</th>
+              </tr>
+            </thead>
+            <tbody id="rankBody"></tbody>
+          </table>
+          <p class="muted">Xét trên điểm trung bình đã làm tròn đến 2 chữ số thập phân. "Cận" nghĩa là chưa tới mốc đó.</p>
         </section>
 
         <section class="box">
@@ -154,26 +171,9 @@
           <button id="clear" type="button">Xóa hết</button>
         </div>
 
-        <details class="box note">
-          <summary>Cách tính và thang điểm quy đổi</summary>
-          <p>
-            Tổng kết = (tự học × tỉ lệ + giữa kỳ × tỉ lệ + cuối kỳ × tỉ lệ) ÷ 100, làm tròn 1 chữ số.
-            Nếu đã có sẵn điểm tổng kết thì nhập thẳng vào cột Tổng kết, khi đó ba cột còn lại bị bỏ qua.
-            Ô Không tính dùng cho môn xếp loại P (Quốc phòng, Giáo dục thể chất).
-          </p>
-          <p>
-            Thang quy đổi: từ 8,5 là A (4,0); 8,0 là B+ (3,5); 7,0 là B (3,0); 6,5 là C+ (2,5);
-            5,5 là C (2,0); 5,0 là D+ (1,5); 4,0 là D (1,0); dưới 4,0 là F.
-          </p>
-        </details>
-
       </div>
     </div>
   </main>
-
-  <footer class="foot">
-    Điểm bạn nhập chỉ lưu trong trình duyệt của bạn, không gửi lên máy chủ.
-  </footer>
 
   <script src="script.js"></script>
 </body>
