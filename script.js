@@ -302,6 +302,7 @@ function showCurrentGpa(result) {
   showRankTable(now4, now10);
 
   $("barFill").style.width = Math.min(gpa4 / 4, 1) * 100 + "%";
+  document.querySelector(".score").style.setProperty("--p", Math.min(gpa4 / 4, 1) * 100 + "%");
 
   const target = parseFloat($("tg").value);
   const hasTarget = !isNaN(target) && target > 0 && target <= 4;
