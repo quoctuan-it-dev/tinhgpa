@@ -1,0 +1,623 @@
+/* =========================================================
+   1. MÀU SẮC (đổi màu ở đây là đổi cả trang)
+   ========================================================= */
+:root {
+  --bg: #e9eef8;
+  --surface: #ffffff;
+  --ink: #0f1f3d;
+  --mute: #5a6a8a;
+  --line: #d5deef;
+  --accent: #1c3d8f;
+  --navy: #10234a;
+  --navy-2: #1c3d8f;
+  --hi: #ffd23f;
+  --hi-ink: #14213d;
+  --hi-soft: #fff6d6;
+  --bad: #b3261e;
+  --field: #f4f7fd;
+  --zebra: #f7f9fd;
+  --head: #14284d;
+  --head-ink: #ffffff;
+  --shadow: 0 1px 2px rgba(16, 35, 74, 0.06), 0 8px 24px rgba(16, 35, 74, 0.08);
+  color-scheme: light;
+}
+
+/* Chế độ tối: tự bật khi máy bạn đang dùng giao diện tối */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #081020;
+    --surface: #0f1b36;
+    --ink: #e8eefc;
+    --mute: #9aa9c9;
+    --line: #22335a;
+    --accent: #ffd23f;
+    --navy: #0a1630;
+    --navy-2: #17306b;
+    --hi-soft: rgba(255, 210, 63, 0.12);
+    --bad: #ff8a80;
+    --field: #14234a;
+    --zebra: #12203f;
+    --head: #0b1833;
+    --head-ink: #ffd23f;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+
+
+/* =========================================================
+   2. NỀN TẢNG
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+.muted {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.warn {
+  color: var(--bad);
+}
+
+
+/* =========================================================
+   3. PHẦN ĐẦU TRANG
+   ========================================================= */
+.hero {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  border-bottom: 4px solid var(--hi);
+  color: #ffffff;
+  padding: 32px 16px 76px;
+}
+
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--hi);
+  color: var(--hi-ink);
+  font-size: 26px;
+  font-weight: 800;
+  border-radius: 14px;
+  transform: rotate(-6deg);
+}
+
+.hero h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 62ch;
+}
+
+.steps {
+  list-style: none;
+  max-width: 1240px;
+  margin: 22px auto 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.steps b {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: var(--hi);
+  color: var(--hi-ink);
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   4. BỐ CỤC HAI CỘT
+   ========================================================= */
+main {
+  position: relative;
+  max-width: 1240px;
+  margin: -48px auto 0;
+  padding: 0 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.left {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.side {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 12px;
+  display: grid;
+  gap: 16px;
+}
+
+.box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.box h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Chấm vàng trước tiêu đề từng khung */
+.box h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hi);
+}
+
+
+/* =========================================================
+   5. KHUNG KẾT QUẢ GPA (nền navy)
+   ========================================================= */
+.score {
+  background: linear-gradient(135deg, var(--navy), var(--navy-2));
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.score h2 {
+  color: #ffffff;
+  margin-bottom: 0;
+}
+
+.score .muted {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Nhãn xếp loại (Khá, Giỏi...) */
+.rank {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--hi);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Số GPA lớn */
+.big {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.gpa4 {
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--hi);
+}
+
+.of {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Thanh tiến độ */
+.meter {
+  position: relative;
+  height: 10px;
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.meter-fill {
+  width: 0;
+  height: 100%;
+  background: var(--hi);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.meter-mark {
+  display: none;
+  position: absolute;
+  top: -5px;
+  width: 3px;
+  height: 20px;
+  margin-left: -1px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Ba ô số liệu nhỏ bên dưới */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.stats > div {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.stats .muted {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.stats b {
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   6. BẢNG TỔNG HỢP TỪNG HỌC KỲ
+   ========================================================= */
+.sem {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.sem th,
+.sem td {
+  padding: 6px 0;
+  text-align: right;
+  font-weight: 500;
+}
+
+.sem td {
+  border-top: 1px solid var(--line);
+}
+
+.sem th {
+  color: var(--mute);
+  font-size: 12px;
+}
+
+.sem th:first-child,
+.sem td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   7. BẢNG NHẬP ĐIỂM
+   ========================================================= */
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+table.t {
+  width: 100%;
+  min-width: 840px;
+  border-collapse: collapse;
+}
+
+.t th {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--head);
+  color: var(--head-ink);
+  text-align: left;
+  padding: 12px 6px;
+  line-height: 1.3;
+}
+
+.t td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.t tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+
+.t tbody tr:hover {
+  background: var(--hi-soft);
+}
+
+.t tr:last-child td {
+  border-bottom: 0;
+}
+
+.t input,
+.t select {
+  padding: 6px 7px;
+}
+
+.t input[type="text"] {
+  width: 100%;
+  min-width: 120px;
+}
+
+.t input[type="number"] {
+  width: 60px;
+}
+
+.t select {
+  width: 56px;
+}
+
+/* Cột kết quả */
+.res {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.need {
+  color: var(--accent);
+}
+
+/* Môn không tính GPA thì làm mờ */
+.off {
+  opacity: 0.45;
+}
+
+/* Môn chưa học: vạch vàng bên trái và nền vàng nhạt ở cột kết quả */
+.pend td:first-child {
+  box-shadow: inset 4px 0 0 var(--hi);
+}
+
+.pend .res {
+  background: var(--hi-soft);
+}
+
+
+/* =========================================================
+   8. Ô NHẬP VÀ NÚT BẤM
+   ========================================================= */
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  min-width: 0;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 9px 16px;
+  font-weight: 500;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+button.pri {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: var(--hi-ink);
+  font-weight: 700;
+}
+
+button.pri:hover {
+  filter: brightness(0.95);
+}
+
+button.x {
+  padding: 4px 8px;
+  color: var(--bad);
+  border-radius: 8px;
+}
+
+.bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+
+/* =========================================================
+   9. KHUNG MỤC TIÊU VÀ TỈ LỆ ĐIỂM
+   ========================================================= */
+.f {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.w {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.f label,
+.w label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.f input,
+.w input {
+  width: 100%;
+}
+
+.out {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.out strong {
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.out.warn strong {
+  color: var(--bad);
+}
+
+
+/* =========================================================
+   10. GHI CHÚ VÀ CHÂN TRANG
+   ========================================================= */
+.note {
+  padding: 14px 18px;
+}
+
+.note summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.note p {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.foot {
+  max-width: 1240px;
+  margin: 28px auto 0;
+  padding: 0 16px 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+
+/* =========================================================
+   11. ĐIỆN THOẠI VÀ MÀN HÌNH NHỎ
+   ========================================================= */
+@media (max-width: 860px) {
+  .hero {
+    padding: 24px 16px 70px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side,
+  .left {
+    grid-column: 1;
+    position: static;
+  }
+
+  /* Kết quả hiện trước, bảng nhập điểm hiện sau */
+  .side {
+    grid-row: 1;
+  }
+
+  .left {
+    grid-row: 2;
+  }
+}
