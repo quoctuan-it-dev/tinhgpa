@@ -61,14 +61,46 @@ function convertScore(score) {
   return ["F", 0];
 }
 
-// Xếp loại học lực theo điểm hệ 4
-function rankOf(gpa4) {
-  if (gpa4 >= 3.6) return "Xuất sắc";
-  if (gpa4 >= 3.2) return "Giỏi";
-  if (gpa4 >= 2.5) return "Khá";
-  if (gpa4 >= 2.0) return "Trung bình";
-  if (gpa4 >= 1.0) return "Yếu";
-  return "Kém";
+// Mốc xếp loại học lực: [tên, điểm tối thiểu hệ 4, điểm tối thiểu hệ 10]
+// Sắp từ cao đến thấp
+const RANKS = [
+  ["Xuất sắc", 3.6, 9.0],
+  ["Giỏi", 3.2, 8.0],
+  ["Khá", 2.5, 7.0],
+  ["Trung bình", 2.0, 5.0],
+  ["Yếu", 1.0, 4.0],
+  ["Kém", 0, 0],
+];
+
+// Vị trí xếp loại trong bảng RANKS. scale = 4 hoặc 10
+// Theo quy chế: làm tròn đến 2 chữ số thập phân rồi mới xếp loại
+function rankIndex(gpa, scale) {
+  const column = scale === 4 ? 1 : 2;
+  const rounded = Math.round(gpa * 100) / 100;
+  return RANKS.findIndex((r) => rounded >= r[column]);
+}
+
+// Vẽ bảng xếp loại, tô nổi mức hiện tại của từng hệ (-1 là chưa có điểm)
+function showRankTable(now4, now10) {
+  $("rankBody").innerHTML = RANKS.map((r, i) => {
+    const range = (column) => {
+      const min = r[column];
+      if (i === 0) {
+        return formatNumber(min, 1) + " – " + formatNumber(column === 1 ? 4 : 10, 1);
+      }
+      if (i === RANKS.length - 1) {
+        return "Dưới " + formatNumber(RANKS[i - 1][column], 1);
+      }
+      return formatNumber(min, 1) + " – cận " + formatNumber(RANKS[i - 1][column], 1);
+    };
+
+    return `
+      <tr>
+        <td>${r[0]}</td>
+        <td><span${i === now4 ? ' class="now"' : ""}>${range(1)}</span></td>
+        <td><span${i === now10 ? ' class="now"' : ""}>${range(2)}</span></td>
+      </tr>`;
+  }).join("");
 }
 
 // Tạo một dòng môn học mới
@@ -313,7 +345,13 @@ function showCurrentGpa(result) {
   $("g4").textContent = formatNumber(gpa4);
   $("g10").textContent = formatNumber(gpa10);
   $("tc").textContent = result.credits;
-  $("rk").textContent = result.credits ? rankOf(gpa4) : "–";
+
+  // Xếp loại học lực cho cả hai hệ
+  const now4 = result.credits ? rankIndex(gpa4, 4) : -1;
+  const now10 = result.credits ? rankIndex(gpa10, 10) : -1;
+  $("rk").textContent = now4 < 0 ? "–" : RANKS[now4][0];
+  $("rk10").textContent = now10 < 0 ? "–" : RANKS[now10][0];
+  showRankTable(now4, now10);
 
   // Thanh tiến độ trên thang 0 đến 4
   $("barFill").style.width = Math.min(gpa4 / 4, 1) * 100 + "%";
@@ -527,11 +565,7 @@ function planGoal(weights, weightSum, result) {
     summary += ` ${unlisted} tín chỉ chưa có trong bảng được giả định đạt cùng mức.`;
   }
 
-  showGoalMessage(
-    intro +
-    `<p class="out">${summary}</p>` +
-    '<p class="muted">Mức cần đạt hiện ở cột bên phải của từng môn chưa học.</p>'
-  );
+  showGoalMessage(intro + `<p class="out">${summary}</p>`);
 }
 
 
